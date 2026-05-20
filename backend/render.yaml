@@ -1,0 +1,7 @@
+{
+  "name": "rewear-backend",
+  "type": "web_service",
+  "env": "node",
+  "buildCommand": "npm install",
+  "startCommand": "npm start"
+}

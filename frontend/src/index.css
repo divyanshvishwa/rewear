@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+html, body, #root { height: 100%; }
+body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,.12); border-radius: 8px; }
+.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); }
+
+@layer components {
+  .container-page { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sage-500 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-sage-600 text-white hover:bg-sage-700 shadow-soft; }
+  .btn-secondary { @apply btn bg-neutral-100 text-neutral-900 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700; }
+  .btn-outline { @apply btn border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-800; }
+  .btn-ghost { @apply btn hover:bg-neutral-100 dark:hover:bg-neutral-800; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+
+  .input { @apply w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition; }
+  .label { @apply block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5; }
+
+  .card { @apply rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/70 dark:border-neutral-800 shadow-soft; }
+  .glass { @apply backdrop-blur-xl bg-white/70 dark:bg-neutral-900/60 border border-white/40 dark:border-white/10; }
+
+  .badge { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium; }
+  .badge-sage { @apply badge bg-sage-100 text-sage-800 dark:bg-sage-900/40 dark:text-sage-300; }
+  .badge-amber { @apply badge bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300; }
+  .badge-rose { @apply badge bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300; }
+  .badge-neutral { @apply badge bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300; }
+
+  .skeleton { @apply bg-gradient-to-r from-neutral-200 via-neutral-100 to-neutral-200 dark:from-neutral-800 dark:via-neutral-700 dark:to-neutral-800 bg-[length:1000px_100%] animate-shimmer rounded-md; }
+}
